@@ -1,0 +1,114 @@
+{
+ "change_id": "4974d9ba1a2b42dd9af1c709d6291d98",
+ "status": "VERIFIED",
+ "plan_id": "91cef522485a4036a701b6f804c7bc5d",
+ "plan_hash": "f42c9359c266477907743e2ed4a5c9ec1bffcadceabe1f144f227f5b1418cba6",
+ "intent": "adicione furo central Ø10 em (60,40) e mantenha os existentes",
+ "base_revision_id": "rev-db122da5aefdab9f",
+ "base_sha256": "db122da5aefdab9fd09d33bdf4d214070d87c81482e0a5db648957e4a0c5c130",
+ "output_revision_id": "rev-df24305605abf29a",
+ "output_sha256": "df24305605abf29ae3941ff75470b78d3632b469e04ad70aaa472af753eb3b31",
+ "output_file": "outputs/91cef522485a4036a701b6f804c7bc5d/plate_revA__91cef522.dxf",
+ "approver": "demo-operator",
+ "approved_at": "2026-10-20T20:50:29.246407+00:00",
+ "approval_mode": "DEMO_LOCAL_HMAC — não é autenticação corporativa",
+ "adapter": "ezdxf",
+ "planner": {
+  "kind": "deterministic",
+  "model": null,
+  "input_tokens": null,
+  "output_tokens": null
+ },
+ "entity_diff": {
+  "mode": "by_handle",
+  "added": [
+   {
+    "handle": "NEW-1",
+    "dxftype": "CIRCLE",
+    "layer": "HOLES",
+    "geometry": {
+     "center": [
+      60.0,
+      40.0
+     ],
+     "radius": 5.0
+    }
+   }
+  ],
+  "removed": [],
+  "modified": [],
+  "unchanged": 11
+ },
+ "verification": {
+  "status": "VERIFIED",
+  "checks": [
+   {
+    "name": "source_unchanged",
+    "ok": true,
+    "detail": "sha fonte agora=db122da5aefd esperado=db122da5aefd"
+   },
+   {
+    "name": "output_is_new_file",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "units_unchanged",
+    "ok": true,
+    "detail": "mm -> mm"
+   },
+   {
+    "name": "existing_entities_preserved",
+    "ok": true,
+    "detail": "11 preservadas; divergentes=[]"
+   },
+   {
+    "name": "removed_entities_absent",
+    "ok": true,
+    "detail": "ainda presentes=[]"
+   },
+   {
+    "name": "moved_entities_at_target",
+    "ok": true,
+    "detail": "divergentes=[]"
+   },
+   {
+    "name": "added_entities_match_plan",
+    "ok": true,
+    "detail": "adicionadas no arquivo=1 previstas=1"
+   },
+   {
+    "name": "entity_counts_match",
+    "ok": true,
+    "detail": "lido={'LWPOLYLINE': 1, 'CIRCLE': 5, 'TEXT': 5, 'DIMENSION': 1} esperado={'LWPOLYLINE': 1, 'CIRCLE': 5, 'TEXT': 5, 'DIMENSION': 1}"
+   },
+   {
+    "name": "no_unsupported_entities_introduced",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "output_sha256": "df24305605abf29ae3941ff75470b78d3632b469e04ad70aaa472af753eb3b31",
+  "readback_counts": {
+   "LWPOLYLINE": 1,
+   "CIRCLE": 5,
+   "TEXT": 5,
+   "DIMENSION": 1
+  }
+ },
+ "counts_before": {
+  "LWPOLYLINE": 1,
+  "CIRCLE": 4,
+  "TEXT": 5,
+  "DIMENSION": 1
+ },
+ "counts_after": {
+  "LWPOLYLINE": 1,
+  "CIRCLE": 5,
+  "TEXT": 5,
+  "DIMENSION": 1
+ },
+ "label": "R&D / NOT FOR MANUFACTURE — sem validação estrutural, normativa ou de fabricação.",
+ "generator": "engcad 0.1.0",
+ "created_at": "2026-10-20T20:50:29.509417+00:00"
+}
