@@ -1,0 +1,18 @@
+{
+  "_origem": "valores da especificação da peça sintética (escritos à mão, independentes do parser)",
+  "units": "mm",
+  "units_original": "mm",
+  "insunits": 4,
+  "drawing_number": "DEMO-001",
+  "part_number": "SUP-001",
+  "revision": "A",
+  "boundary_bbox_mm": [0.0, 0.0, 120.0, 80.0],
+  "holes": [
+    {"center_mm": [15.0, 15.0], "diameter_mm": 10.0, "layer": "HOLES"},
+    {"center_mm": [105.0, 15.0], "diameter_mm": 10.0, "layer": "HOLES"},
+    {"center_mm": [15.0, 65.0], "diameter_mm": 10.0, "layer": "HOLES"},
+    {"center_mm": [105.0, 65.0], "diameter_mm": 10.0, "layer": "HOLES"}
+  ],
+  "linear_dimensions_mm": [120.0],
+  "entity_counts": {"LWPOLYLINE": 1, "CIRCLE": 4, "TEXT": 5, "DIMENSION": 1}
+}

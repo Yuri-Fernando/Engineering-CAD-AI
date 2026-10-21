@@ -1,0 +1,521 @@
+{
+ "$defs": {
+  "AddCircle": {
+   "additionalProperties": false,
+   "properties": {
+    "op": {
+     "const": "add_circle",
+     "default": "add_circle",
+     "title": "Op",
+     "type": "string"
+    },
+    "center_mm": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Center Mm",
+     "type": "array"
+    },
+    "diameter_mm": {
+     "exclusiveMaximum": 1000000.0,
+     "exclusiveMinimum": 0,
+     "title": "Diameter Mm",
+     "type": "number"
+    },
+    "layer": {
+     "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+     "title": "Layer",
+     "type": "string"
+    }
+   },
+   "required": [
+    "center_mm",
+    "diameter_mm",
+    "layer"
+   ],
+   "title": "AddCircle",
+   "type": "object"
+  },
+  "AddLine": {
+   "additionalProperties": false,
+   "properties": {
+    "op": {
+     "const": "add_line",
+     "default": "add_line",
+     "title": "Op",
+     "type": "string"
+    },
+    "start_mm": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Start Mm",
+     "type": "array"
+    },
+    "end_mm": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "End Mm",
+     "type": "array"
+    },
+    "layer": {
+     "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+     "title": "Layer",
+     "type": "string"
+    }
+   },
+   "required": [
+    "start_mm",
+    "end_mm",
+    "layer"
+   ],
+   "title": "AddLine",
+   "type": "object"
+  },
+  "AddText": {
+   "additionalProperties": false,
+   "properties": {
+    "op": {
+     "const": "add_text",
+     "default": "add_text",
+     "title": "Op",
+     "type": "string"
+    },
+    "text": {
+     "maxLength": 200,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "insert_mm": {
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Insert Mm",
+     "type": "array"
+    },
+    "height_mm": {
+     "exclusiveMinimum": 0,
+     "maximum": 100,
+     "title": "Height Mm",
+     "type": "number"
+    },
+    "layer": {
+     "pattern": "^[A-Za-z0-9_\\-]{1,64}$",
+     "title": "Layer",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "insert_mm",
+    "height_mm",
+    "layer"
+   ],
+   "title": "AddText",
+   "type": "object"
+  },
+  "DeleteEntity": {
+   "additionalProperties": false,
+   "properties": {
+    "op": {
+     "const": "delete_entity",
+     "default": "delete_entity",
+     "title": "Op",
+     "type": "string"
+    },
+    "handle": {
+     "pattern": "^[0-9A-Fa-f]{1,16}$",
+     "title": "Handle",
+     "type": "string"
+    }
+   },
+   "required": [
+    "handle"
+   ],
+   "title": "DeleteEntity",
+   "type": "object"
+  },
+  "Invariants": {
+   "additionalProperties": false,
+   "description": "Calculado pelo validador a partir da base e das operações — não vem do LLM.",
+   "properties": {
+    "source_unchanged": {
+     "default": true,
+     "title": "Source Unchanged",
+     "type": "boolean"
+    },
+    "units_unchanged": {
+     "default": true,
+     "title": "Units Unchanged",
+     "type": "boolean"
+    },
+    "preserved_handles": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Preserved Handles",
+     "type": "array"
+    },
+    "removed_handles": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Removed Handles",
+     "type": "array"
+    },
+    "moved_handles": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Moved Handles",
+     "type": "array"
+    },
+    "expected_added": {
+     "title": "Expected Added",
+     "type": "integer"
+    },
+    "expected_counts_after": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Expected Counts After",
+     "type": "object"
+    }
+   },
+   "required": [
+    "preserved_handles",
+    "removed_handles",
+    "moved_handles",
+    "expected_added",
+    "expected_counts_after"
+   ],
+   "title": "Invariants",
+   "type": "object"
+  },
+  "Issue": {
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "message": {
+     "title": "Message",
+     "type": "string"
+    },
+    "op_index": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Op Index"
+    }
+   },
+   "required": [
+    "code",
+    "message"
+   ],
+   "title": "Issue",
+   "type": "object"
+  },
+  "MoveEntity": {
+   "additionalProperties": false,
+   "properties": {
+    "op": {
+     "const": "move_entity",
+     "default": "move_entity",
+     "title": "Op",
+     "type": "string"
+    },
+    "handle": {
+     "pattern": "^[0-9A-Fa-f]{1,16}$",
+     "title": "Handle",
+     "type": "string"
+    },
+    "dx_mm": {
+     "title": "Dx Mm",
+     "type": "number"
+    },
+    "dy_mm": {
+     "title": "Dy Mm",
+     "type": "number"
+    }
+   },
+   "required": [
+    "handle",
+    "dx_mm",
+    "dy_mm"
+   ],
+   "title": "MoveEntity",
+   "type": "object"
+  },
+  "PlannerInfo": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "deterministic",
+      "claude",
+      "manual"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "model": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Model"
+    },
+    "input_tokens": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Input Tokens"
+    },
+    "output_tokens": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Output Tokens"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "PlannerInfo",
+   "type": "object"
+  },
+  "ValidationReport": {
+   "additionalProperties": false,
+   "properties": {
+    "ok": {
+     "title": "Ok",
+     "type": "boolean"
+    },
+    "errors": {
+     "items": {
+      "$ref": "#/$defs/Issue"
+     },
+     "title": "Errors",
+     "type": "array"
+    },
+    "warnings": {
+     "items": {
+      "$ref": "#/$defs/Issue"
+     },
+     "title": "Warnings",
+     "type": "array"
+    }
+   },
+   "required": [
+    "ok"
+   ],
+   "title": "ValidationReport",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "plan_schema_version": {
+   "const": "cad-action-plan/1.0.0",
+   "default": "cad-action-plan/1.0.0",
+   "title": "Plan Schema Version",
+   "type": "string"
+  },
+  "plan_id": {
+   "title": "Plan Id",
+   "type": "string"
+  },
+  "document_revision_id": {
+   "title": "Document Revision Id",
+   "type": "string"
+  },
+  "source_filename": {
+   "title": "Source Filename",
+   "type": "string"
+  },
+  "expected_source_sha256": {
+   "title": "Expected Source Sha256",
+   "type": "string"
+  },
+  "units": {
+   "const": "mm",
+   "default": "mm",
+   "title": "Units",
+   "type": "string"
+  },
+  "intent": {
+   "maxLength": 2000,
+   "title": "Intent",
+   "type": "string"
+  },
+  "operations": {
+   "items": {
+    "discriminator": {
+     "mapping": {
+      "add_circle": "#/$defs/AddCircle",
+      "add_line": "#/$defs/AddLine",
+      "add_text": "#/$defs/AddText",
+      "delete_entity": "#/$defs/DeleteEntity",
+      "move_entity": "#/$defs/MoveEntity"
+     },
+     "propertyName": "op"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/$defs/AddCircle"
+     },
+     {
+      "$ref": "#/$defs/AddLine"
+     },
+     {
+      "$ref": "#/$defs/AddText"
+     },
+     {
+      "$ref": "#/$defs/MoveEntity"
+     },
+     {
+      "$ref": "#/$defs/DeleteEntity"
+     }
+    ]
+   },
+   "maxItems": 20,
+   "title": "Operations",
+   "type": "array"
+  },
+  "clarifications": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Clarifications",
+   "type": "array"
+  },
+  "preconditions": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Preconditions",
+   "type": "array"
+  },
+  "invariants": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Invariants"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "validation": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ValidationReport"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "risk_level": {
+   "default": "medium",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ],
+   "title": "Risk Level",
+   "type": "string"
+  },
+  "status": {
+   "default": "PROPOSED",
+   "enum": [
+    "PROPOSED",
+    "NEEDS_CLARIFICATION",
+    "REJECTED",
+    "APPROVED",
+    "EXECUTING",
+    "COMPLETED",
+    "FAILED"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "planner": {
+   "$ref": "#/$defs/PlannerInfo"
+  },
+  "plan_hash": {
+   "default": "",
+   "title": "Plan Hash",
+   "type": "string"
+  },
+  "created_at": {
+   "title": "Created At",
+   "type": "string"
+  }
+ },
+ "required": [
+  "document_revision_id",
+  "source_filename",
+  "expected_source_sha256",
+  "intent"
+ ],
+ "title": "ActionPlan",
+ "type": "object"
+}

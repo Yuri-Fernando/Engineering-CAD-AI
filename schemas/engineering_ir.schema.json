@@ -1,0 +1,662 @@
+{
+ "$defs": {
+  "Annotation": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "text",
+      "mtext"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "raw_text": {
+     "title": "Raw Text",
+     "type": "string"
+    },
+    "insert": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Insert"
+    },
+    "status": {
+     "enum": [
+      "observed",
+      "inferred",
+      "reviewed"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "source_anchor": {
+     "title": "Source Anchor",
+     "type": "string"
+    },
+    "trust": {
+     "const": "untrusted_content",
+     "default": "untrusted_content",
+     "title": "Trust",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "raw_text",
+    "insert",
+    "status",
+    "source_anchor"
+   ],
+   "title": "Annotation",
+   "type": "object"
+  },
+  "Dimension": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "type": {
+     "title": "Type",
+     "type": "string"
+    },
+    "nominal": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Nominal"
+    },
+    "unit": {
+     "anyOf": [
+      {
+       "const": "mm",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Unit"
+    },
+    "tolerance": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "title": "Tolerance",
+     "type": "object"
+    },
+    "status": {
+     "enum": [
+      "observed",
+      "inferred",
+      "reviewed"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "source_anchor": {
+     "title": "Source Anchor",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "nominal",
+    "unit",
+    "status",
+    "source_anchor"
+   ],
+   "title": "Dimension",
+   "type": "object"
+  },
+  "DrawingInfo": {
+   "additionalProperties": false,
+   "properties": {
+    "drawing_number": {
+     "$ref": "#/$defs/TextField"
+    },
+    "part_number": {
+     "$ref": "#/$defs/TextField"
+    },
+    "revision": {
+     "$ref": "#/$defs/TextField"
+    },
+    "title": {
+     "$ref": "#/$defs/TextField"
+    },
+    "material": {
+     "$ref": "#/$defs/TextField"
+    },
+    "units": {
+     "anyOf": [
+      {
+       "const": "mm",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Units"
+    },
+    "units_original": {
+     "title": "Units Original",
+     "type": "string"
+    },
+    "insunits": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Insunits"
+    },
+    "mm_per_unit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Mm Per Unit"
+    }
+   },
+   "required": [
+    "units",
+    "units_original",
+    "insunits",
+    "mm_per_unit"
+   ],
+   "title": "DrawingInfo",
+   "type": "object"
+  },
+  "Entity": {
+   "additionalProperties": false,
+   "properties": {
+    "handle": {
+     "title": "Handle",
+     "type": "string"
+    },
+    "dxftype": {
+     "title": "Dxftype",
+     "type": "string"
+    },
+    "layer": {
+     "title": "Layer",
+     "type": "string"
+    },
+    "supported": {
+     "title": "Supported",
+     "type": "boolean"
+    },
+    "source_anchor": {
+     "title": "Source Anchor",
+     "type": "string"
+    },
+    "geometry": {
+     "additionalProperties": true,
+     "title": "Geometry",
+     "type": "object"
+    }
+   },
+   "required": [
+    "handle",
+    "dxftype",
+    "layer",
+    "supported",
+    "source_anchor"
+   ],
+   "title": "Entity",
+   "type": "object"
+  },
+  "Feature": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "circular_hole",
+      "outer_boundary"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "observed",
+      "inferred",
+      "reviewed"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "confidence": {
+     "title": "Confidence",
+     "type": "number"
+    },
+    "interpretation_rule": {
+     "title": "Interpretation Rule",
+     "type": "string"
+    },
+    "source_anchor": {
+     "title": "Source Anchor",
+     "type": "string"
+    },
+    "source_entity_handle": {
+     "title": "Source Entity Handle",
+     "type": "string"
+    },
+    "center": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Center"
+    },
+    "diameter": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Quantity"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "bbox": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Bbox"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "status",
+    "confidence",
+    "interpretation_rule",
+    "source_anchor",
+    "source_entity_handle"
+   ],
+   "title": "Feature",
+   "type": "object"
+  },
+  "GeometrySummary": {
+   "additionalProperties": false,
+   "properties": {
+    "entity_count": {
+     "title": "Entity Count",
+     "type": "integer"
+    },
+    "entity_counts": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Entity Counts",
+     "type": "object"
+    },
+    "layers": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Layers",
+     "type": "array"
+    },
+    "bounding_box_mm": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Bounding Box Mm"
+    }
+   },
+   "required": [
+    "entity_count",
+    "entity_counts",
+    "layers",
+    "bounding_box_mm"
+   ],
+   "title": "GeometrySummary",
+   "type": "object"
+  },
+  "Lineage": {
+   "additionalProperties": false,
+   "properties": {
+    "parent_revision_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Parent Revision Id"
+    },
+    "generator": {
+     "default": "engcad 0.1.0",
+     "title": "Generator",
+     "type": "string"
+    },
+    "model_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Model Id"
+    },
+    "created_at": {
+     "title": "Created At",
+     "type": "string"
+    }
+   },
+   "title": "Lineage",
+   "type": "object"
+  },
+  "Quality": {
+   "additionalProperties": false,
+   "properties": {
+    "coverage": {
+     "title": "Coverage",
+     "type": "number"
+    },
+    "unsupported": {
+     "items": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "title": "Unsupported",
+     "type": "array"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    },
+    "needs_review": {
+     "default": false,
+     "title": "Needs Review",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "coverage"
+   ],
+   "title": "Quality",
+   "type": "object"
+  },
+  "Quantity": {
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "title": "Value",
+     "type": "number"
+    },
+    "unit": {
+     "const": "mm",
+     "default": "mm",
+     "title": "Unit",
+     "type": "string"
+    }
+   },
+   "required": [
+    "value"
+   ],
+   "title": "Quantity",
+   "type": "object"
+  },
+  "Source": {
+   "additionalProperties": false,
+   "properties": {
+    "file_sha256": {
+     "title": "File Sha256",
+     "type": "string"
+    },
+    "filename": {
+     "title": "Filename",
+     "type": "string"
+    },
+    "mime": {
+     "default": "image/vnd.dxf",
+     "title": "Mime",
+     "type": "string"
+    },
+    "parser": {
+     "default": "ezdxf",
+     "title": "Parser",
+     "type": "string"
+    },
+    "parser_version": {
+     "title": "Parser Version",
+     "type": "string"
+    },
+    "dxf_version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Dxf Version"
+    }
+   },
+   "required": [
+    "file_sha256",
+    "filename",
+    "parser_version"
+   ],
+   "title": "Source",
+   "type": "object"
+  },
+  "TextField": {
+   "additionalProperties": false,
+   "description": "Campo de metadado (carimbo). ``value`` None quando não encontrado no desenho.",
+   "properties": {
+    "value": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value"
+    },
+    "status": {
+     "anyOf": [
+      {
+       "enum": [
+        "observed",
+        "inferred",
+        "reviewed"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Status"
+    },
+    "source_anchor": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Source Anchor"
+    },
+    "confidence": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Confidence"
+    }
+   },
+   "title": "TextField",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "engineering-ir/1.0.0",
+   "default": "engineering-ir/1.0.0",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "document_id": {
+   "title": "Document Id",
+   "type": "string"
+  },
+  "revision_id": {
+   "title": "Revision Id",
+   "type": "string"
+  },
+  "source": {
+   "$ref": "#/$defs/Source"
+  },
+  "drawing": {
+   "$ref": "#/$defs/DrawingInfo"
+  },
+  "geometry": {
+   "$ref": "#/$defs/GeometrySummary"
+  },
+  "entities": {
+   "items": {
+    "$ref": "#/$defs/Entity"
+   },
+   "title": "Entities",
+   "type": "array"
+  },
+  "features": {
+   "items": {
+    "$ref": "#/$defs/Feature"
+   },
+   "title": "Features",
+   "type": "array"
+  },
+  "dimensions": {
+   "items": {
+    "$ref": "#/$defs/Dimension"
+   },
+   "title": "Dimensions",
+   "type": "array"
+  },
+  "annotations": {
+   "items": {
+    "$ref": "#/$defs/Annotation"
+   },
+   "title": "Annotations",
+   "type": "array"
+  },
+  "quality": {
+   "$ref": "#/$defs/Quality"
+  },
+  "lineage": {
+   "$ref": "#/$defs/Lineage"
+  }
+ },
+ "required": [
+  "document_id",
+  "revision_id",
+  "source",
+  "drawing",
+  "geometry",
+  "entities",
+  "features",
+  "dimensions",
+  "annotations",
+  "quality"
+ ],
+ "title": "EngineeringIR",
+ "type": "object"
+}
