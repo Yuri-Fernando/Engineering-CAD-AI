@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+# workspaces locais (fontes, planos, aprovações, chave HMAC local)
+engcad-workspace/
+demo-ws/
+*-ws/
+/fixtures/
+.engcad/
+.env
+*.key
