@@ -1,0 +1,7 @@
+# Normaliza fins de linha: o repositório guarda LF; o checkout usa LF em todos os sistemas.
+* text=auto eol=lf
+
+# Fixtures CAD de referência precisam manter bytes idênticos para os hashes dos testes.
+*.dxf -text
+*.png binary
+*.svg text eol=lf

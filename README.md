@@ -403,11 +403,12 @@ pesquisa são instantâneos de 2026-10-20. Nenhuma métrica de produção é ale
 
 | Projeto | Relação |
 |---|---|
-| [OCR](https://github.com/Yuri-Fernando/OCR) | motor documental `ocr_core` usado pela ponte para PDF/imagem |
+| [OCR](https://github.com/Yuri-Fernando/OCR) | motor documental `ocr_core` usado pela ponte para PDF/imagem; o adapter é **opcional** (aponta para `OCR/src` via `ENGCAD_OCR_SRC`) e o fluxo DXF funciona sem ele |
 | [OmniMind_AI_OS](https://github.com/Yuri-Fernando/OmniMind_AI_OS) | runtime multiagente candidato a orquestrar este fluxo |
 | [AegisLLM](https://github.com/Yuri-Fernando/AegisLLM) | gateway de segurança para LLMs (mesma preocupação com injeção) |
 | [Industrial-Control-Lab](https://github.com/Yuri-Fernando/Industrial-Control-Lab) | laboratório de automação industrial sem hardware |
 | [SAP-FlowGuard](https://github.com/Yuri-Fernando/SAP-FlowGuard) | mesmo padrão: regras determinísticas, aprovação humana, escrita fail-closed |
+| [Pix-Fraud-Decisioning-Lab](https://github.com/Yuri-Fernando/Pix-Fraud-Decisioning-Lab) | mesma disciplina: regras versionadas, trilha de auditoria e IA apenas consultiva, nunca decisória |
 
 ---
 
