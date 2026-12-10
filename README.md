@@ -90,24 +90,40 @@ Plano com gates de evidência: F0 base → F1 IR → F3 plano → F4 execução 
 
 ## 🏗️ Arquitetura
 
-```text
- DXF ─► sniff de formato ─► parser ezdxf ─► Engineering IR v1 ─────────────┐
- PDF/imagem ─► ponte ocr_core (opcional) ─► evidências de carimbo          │
-                                                                           ▼
- pedido ─► planner ├─ determinístico (regex pt/en)                 ActionPlan (allowlist)
-                   └─ Claude (opcional, desligado por padrão) ──►  plan_hash · base_sha
-                                                                           │
-                         validador determinístico + invariantes ◄──────────┤
-                         simulação ─► diff de entidades ─► preview SVG     │
-                                                                           ▼
-                         aprovação humana (HMAC local, CLI/API) ─► APPROVED
-                                                                           │
-                         revalida a fonte (TOCTOU) ─► adaptador CAD ─► arquivo staging
-                                                                           │
-                         readback independente ─► 9 checks ─► rename atômico
-                                                                           ▼
-                         manifest.json · report.md · audit.jsonl · nova revisão no workspace
+```mermaid
+flowchart TB
+    subgraph ingest["Ingestão"]
+        dxf["DXF"] --> sniff["Sniff de formato"] --> parser["Parser ezdxf"] --> ir["Engineering IR v1"]
+        pdf["PDF / imagem"] -.-> ocr["Ponte ocr_core (opcional)"] -.-> carimbo["Evidências de carimbo"]
+    end
+    subgraph plano["Planejamento"]
+        pedido["Pedido"] --> det["Planner determinístico<br/>(regex pt/en)"]
+        pedido -.-> llm["Planner Claude<br/>(opcional, desligado)"]
+        det --> ap["ActionPlan (allowlist)<br/>plan_hash · base_sha"]
+        llm -.-> ap
+    end
+    subgraph valida["Validação e preview"]
+        val["Validador + invariantes"] --> sim["Simulação e diff"] --> svg["Preview SVG"]
+    end
+    subgraph exec["Execução verificada"]
+        apr["Aprovação humana (HMAC)"] --> toctou["Revalida a fonte (TOCTOU)"]
+        toctou --> adapt["Adaptador CAD → staging"] --> rb["Readback: 9 checks"]
+        rb --> ren["Rename atômico"] --> evid["manifest · report · audit"]
+    end
+    ir --> ap
+    carimbo -.-> ap
+    ap --> val
+    svg --> apr
 ```
+
+| Etapa | Detalhe |
+|---|---|
+| Ingestão | DXF identificado pelo conteúdo e convertido em Engineering IR v1; PDF/imagem passa pela ponte `ocr_core` (opcional) para extrair evidências de carimbo |
+| Planejamento | planner determinístico (regex pt/en) ou Claude (opcional, desligado por padrão) gera um ActionPlan em allowlist, com `plan_hash` e `base_sha` |
+| Validação | validador determinístico + invariantes, simulação, diff de entidades e preview SVG |
+| Aprovação | humano aprova (HMAC local, CLI/API) e o plano vai para `APPROVED` |
+| Execução | revalida a fonte (TOCTOU), grava em arquivo de staging pelo adaptador CAD, readback independente com 9 checks e rename atômico |
+| Evidência | `manifest.json`, `report.md`, `audit.jsonl` e nova revisão no workspace |
 
 | Módulo | Função | Teste |
 |---|---|---|
@@ -143,12 +159,19 @@ Estados do plano: `PROPOSED → APPROVED → EXECUTING → COMPLETED`, com `NEED
    reabre o arquivo e checa os invariantes; só então renomeia para o nome final.
 7. **Evidência** — manifest, relatório Markdown e eventos de auditoria ligam fonte, plano, aprovação e saída.
 
-```text
-"adicione furo central Ø10 em (60,40)"
-  → add_circle{center_mm:(60,40), diameter_mm:10, layer:HOLES}   (layer herdado dos furos existentes)
-  → valid: dentro do contorno, sem colisão → invariantes: 11 preservadas, +1, CIRCLE 4→5
-  → aprovado por humano → plate_revA__<plan>.dxf → readback 9/9 PASS → fonte com o mesmo SHA
+```mermaid
+flowchart LR
+    p["Pedido: furo central<br/>Ø10 em (60,40)"] --> op["add_circle<br/>layer HOLES"]
+    op --> v["Validação + invariantes"] --> a["Aprovação humana"]
+    a --> out["plate_revA__plan.dxf"] --> rb["Readback 9/9 PASS"]
 ```
+
+| Passo | Resultado na demo |
+|---|---|
+| Pedido | `"adicione furo central Ø10 em (60,40)"` |
+| Operação | `add_circle{center_mm:(60,40), diameter_mm:10, layer:HOLES}` (layer herdado dos furos existentes) |
+| Validação | dentro do contorno, sem colisão; invariantes: 11 preservadas, +1, CIRCLE 4→5 |
+| Saída | aprovado por humano → `plate_revA__<plan>.dxf` → readback 9/9 PASS → fonte com o mesmo SHA |
 
 ---
 
@@ -170,8 +193,10 @@ não pelo retorno da função que gravou.
 
 ## 🧪 Desenvolvimento Experimental
 
-```text
-pesquisa → ADR → fixtures + golden → parser → plano/validador → execução + readback → interfaces → demo
+```mermaid
+flowchart LR
+    a["Pesquisa"] --> b["ADR"] --> c["Fixtures + golden"] --> d["Parser"]
+    d --> e["Plano / validador"] --> f["Execução + readback"] --> g["Interfaces"] --> h["Demo"]
 ```
 
 **Achados reais (não plantados)**
@@ -218,7 +243,7 @@ de desempenho. Não foi medida taxa de acerto de LLM (EX-04 da pesquisa está pl
 ## 🖼️ Evidências
 
 <p align="center">
-  <a href="docs/evidence/demo_preview.svg"><img src="docs/evidence/demo_preview.svg" width="560" alt="Preview do plano: placa com quatro furos existentes em cinza e o furo central novo em verde"></a><br>
+  <a href="docs/evidence/demo_preview.svg"><img src="docs/evidence/demo_preview.svg" width="100%" alt="Preview do plano: placa com quatro furos existentes em cinza e o furo central novo em verde"></a><br>
   <sub>Preview gerado pela demo: geometria existente em cinza, furo central proposto em verde.</sub>
 </p>
 
@@ -239,19 +264,21 @@ de desempenho. Não foi medida taxa de acerto de LLM (EX-04 da pesquisa está pl
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-DXF 2D verificado (hoje)
-   ↓
-code-CAD 3D (build123d/CadQuery → STEP + vistas DXF, checagem de volume/sólido)
-   ↓
-conhecimento: busca híbrida com citação por source_anchor e filtro de revisão
-   ↓
-similaridade explicável entre projetos (geometria + texto + regras, com benchmark rotulado)
-   ↓
-adaptadores licenciados (AutoCAD .NET / APS, Creo, FreeCAD) passando nos mesmos contratos
-   ↓
-identidade real, RBAC e observabilidade de custo/latência por pedido
+```mermaid
+flowchart TB
+    v1["DXF 2D verificado (hoje)"] --> v2["Code-CAD 3D"]
+    v2 --> v3["Busca de conhecimento"] --> v4["Similaridade explicável"]
+    v4 --> v5["Adaptadores licenciados"] --> v6["Identidade, RBAC e observabilidade"]
 ```
+
+| Etapa | Detalhe |
+|---|---|
+| DXF 2D verificado | estado atual |
+| Code-CAD 3D | build123d/CadQuery → STEP + vistas DXF, checagem de volume/sólido |
+| Busca de conhecimento | busca híbrida com citação por `source_anchor` e filtro de revisão |
+| Similaridade explicável | entre projetos (geometria + texto + regras, com benchmark rotulado) |
+| Adaptadores licenciados | AutoCAD .NET / APS, Creo, FreeCAD passando nos mesmos contratos |
+| Identidade e observabilidade | identidade real, RBAC e observabilidade de custo/latência por pedido |
 
 ---
 
