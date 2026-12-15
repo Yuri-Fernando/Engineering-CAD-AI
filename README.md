@@ -91,29 +91,14 @@ Plano com gates de evidência: F0 base → F1 IR → F3 plano → F4 execução 
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart TB
-    subgraph ingest["Ingestão"]
-        dxf["DXF"] --> sniff["Sniff de formato"] --> parser["Parser ezdxf"] --> ir["Engineering IR v1"]
-        pdf["PDF / imagem"] -.-> ocr["Ponte ocr_core (opcional)"] -.-> carimbo["Evidências de carimbo"]
-    end
-    subgraph plano["Planejamento"]
-        pedido["Pedido"] --> det["Planner determinístico<br/>(regex pt/en)"]
-        pedido -.-> llm["Planner Claude<br/>(opcional, desligado)"]
-        det --> ap["ActionPlan (allowlist)<br/>plan_hash · base_sha"]
-        llm -.-> ap
-    end
-    subgraph valida["Validação e preview"]
-        val["Validador + invariantes"] --> sim["Simulação e diff"] --> svg["Preview SVG"]
-    end
-    subgraph exec["Execução verificada"]
-        apr["Aprovação humana (HMAC)"] --> toctou["Revalida a fonte (TOCTOU)"]
-        toctou --> adapt["Adaptador CAD → staging"] --> rb["Readback: 9 checks"]
-        rb --> ren["Rename atômico"] --> evid["manifest · report · audit"]
-    end
-    ir --> ap
-    carimbo -.-> ap
-    ap --> val
-    svg --> apr
+flowchart LR
+    IN["DXF → parser ezdxf<br/>PDF → OCR (opcional)"] --> IR["Engineering IR v1"]
+    PED["Pedido"] --> PL["Planner determinístico<br/>(Claude opcional)"]
+    IR & PL --> AP["ActionPlan<br/>allowlist · plan_hash"]
+    AP --> VAL["Validação<br/>simulação · preview SVG"]
+    VAL --> APR["Aprovação humana<br/>HMAC · TOCTOU"]
+    APR --> EX["Adaptador CAD<br/>readback 9 checks"]
+    EX --> EV["Rename atômico<br/>manifest · audit"]
 ```
 
 | Etapa | Detalhe |
