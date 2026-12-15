@@ -366,8 +366,8 @@ Engineering-CAD-AI/
 ├── src/engcad/
 │   ├── ir.py, parser_dxf.py, units.py, geometry.py   # leitura e contrato do IR
 │   ├── plan.py, intent.py, llm.py, validate.py        # planejamento e validação
-│   ├── diff.py, render.py, verify.py, report.py       # diff, preview, readback, relatório
-│   ├── approval.py, service.py                        # aprovação, estados, workspace, auditoria
+│   ├── diff.py, render.py, verify.py, report.py       # diff, preview, relatório
+│   ├── approval.py, service.py                        # aprovação e auditoria
 │   ├── adapters/ (base, ezdxf, mock, commercial)      # protocolo por capacidade
 │   ├── api.py, mcp_server.py, cli.py, ocr_bridge.py   # interfaces e integrações
 │   └── fixtures.py                                    # peças sintéticas
